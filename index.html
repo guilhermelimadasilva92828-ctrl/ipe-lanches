@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ipê Lanches | Delivery em Poços de Caldas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background-color: #1a120b; color: #fff; padding-bottom: 100px; }
+    header {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1a120b;
+      text-align: center;
+      padding: 30px 15px;
+      border-bottom: 4px solid #b45309;
+    }
+    header h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
+    header p { font-size: 1rem; font-weight: 600; margin-top: 6px; }
+    .info-bar {
+      background-color: #2c1e12;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.9rem;
+      color: #fcd34d;
+      border-bottom: 1px solid #452e1c;
+    }
+    .container { max-width: 700px; margin: 20px auto; padding: 0 15px; }
+    h2 { color: #f59e0b; margin: 25px 0 15px; font-size: 1.4rem; border-left: 4px solid #f59e0b; padding-left: 10px; }
+    .card {
+      background-color: #2c1e12;
+      border: 1px solid #452e1c;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-info h3 { font-size: 1.15rem; margin-bottom: 5px; }
+    .tag-laranja { color: #fb923c; }
+    .tag-branco { color: #f8fafc; }
+    .tag-rosa { color: #f472b6; }
+    .tag-roxo { color: #c084fc; }
+    .tag-amarelo { color: #facc15; }
+    .tag-dourado { color: #eab308; }
+    .card-info p { font-size: 0.88rem; color: #d6ccc2; line-height: 1.4; }
+    .preco { font-size: 1.1rem; font-weight: bold; color: #4ade80; margin-top: 8px; }
+    .btn-add {
+      background-color: #f59e0b;
+      color: #1a120b;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+    .btn-add:active { transform: scale(0.95); }
+    .carrinho-fixo {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #16a34a;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+    }
+    .btn-whats {
+      background-color: #ffffff;
+      color: #15803d;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-limpar {
+      background: transparent;
+      border: 1px solid white;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🍔 Ipê Lanches</h1>
+    <p>Feito para marcar, não só servir • Poços de Caldas</p>
+  </header>
+
+  <div class="info-bar">
+    ⏰ Aberto de Quarta a Segunda | 18h30 às 23h • 🛵 Delivery Rápido
+  </div>
+
+  <div class="container">
+    <h2>Artesanais de Costela</h2>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-laranja">Ipê Laranja</h3>
+        <p>Pão de brioche, hambúrguer de costela, cheddar, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 26,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Laranja', 26)">+ Adicionar</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-branco">Ipê Branco</h3>
+        <p>Pão de brioche, hambúrguer de costela, catupiry, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 26,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Branco', 26)">+ Adicionar</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-rosa">Ipê Rosa</h3>
+        <p>Pão de brioche, hambúrguer de costela, bacon crocante, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 28,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Rosa', 28)">+ Adicionar</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-roxo">Ipê Roxo</h3>
+        <p>Pão de brioche, hambúrguer de costela, cebola roxa, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 25,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Roxo', 25)">+ Adicionar</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-amarelo">Ipê Amarelo</h3>
+        <p>Pão de brioche, hambúrguer de costela, ovo frito, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 25,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Amarelo', 25)">+ Adicionar</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 class="tag-dourado">Ipê Dourado</h3>
+        <p>Pão de brioche, hambúrguer de costela, mussarela, tomate e alface.</p>
+        <div class="preco">R$ 23,00</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Ipê Dourado', 23)">+ Adicionar</button>
+    </div>
+
+    <h2>Acompanhamentos</h2>
+
+    <div class="card">
+      <div class="card-info">
+        <h3 style="color: #4ade80;">Maionese Verde do Ipê (250g)</h3>
+        <p>A clássica maionese verde artesanal da casa.</p>
+        <div class="preco">R$ 7,99</div>
+      </div>
+      <button class="btn-add" onclick="adicionar('Maionese Verde', 7.99)">+ Adicionar</button>
+    </div>
+  </div>
+
+  <div class="carrinho-fixo">
+    <div>
+      <strong id="resumo">Nenhum item escolhido</strong>
+      <button class="btn-limpar" onclick="limpar()">Limpar</button>
+    </div>
+    <button class="btn-whats" onclick="enviarWhatsApp()">Pedir no WhatsApp 📲</button>
+  </div>
+
+  <script>
+    let carrinho = [];
+    let total = 0;
+
+    function adicionar(nome, preco) {
+      carrinho.push(nome);
+      total += preco;
+      document.getElementById('resumo').innerText =
+        carrinho.length + ' item(ns) • Total: R$ ' + total.toFixed(2).replace('.', ',');
+    }
+
+    function limpar() {
+      carrinho = [];
+      total = 0;
+      document.getElementById('resumo').innerText = 'Nenhum item escolhido';
+    }
+
+    function enviarWhatsApp() {
+      if (carrinho.length === 0) {
+        alert('Escolha pelo menos um lanche antes de enviar!');
+        return;
+      }
+      let texto = 'Olá Ipê Lanches! Gostaria de fazer o seguinte pedido:\n\n';
+      carrinho.forEach(item => { texto += '• ' + item + '\n'; });
+      texto += '\n*Total estimado: R$ ' + total.toFixed(2).replace('.', ',') + '*';
+      let url = 'https://wa.me' + encodeURIComponent(texto);
+      window.open(url, '_blank');
+    }
+  </script>
+
+</body>
+</html>
